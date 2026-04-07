@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nuzm_flutter_client/src/core/localization/app_locale_mode.dart';
 import 'package:nuzm_flutter_client/src/features/setup/presentation/setup_screen.dart';
 
 void main() {
@@ -14,6 +15,8 @@ void main() {
             initialUrl: '',
             isLoading: false,
             onSave: _noopSave,
+            localeMode: AppLocaleMode.system,
+            onLocaleModeChanged: _noopLocale,
           ),
         ),
       ),
@@ -26,3 +29,5 @@ void main() {
 }
 
 Future<void> _noopSave(String _) async {}
+
+Future<void> _noopLocale(AppLocaleMode _) async {}
